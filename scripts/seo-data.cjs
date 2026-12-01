@@ -1258,6 +1258,7 @@ const BLOG = [
 
 /* Existing hand-written posts, listed in the blog hub (files not regenerated). */
 const EXISTING_BLOG = [
+  { slug: "holiday-lights-winter-electrical-safety-surrey", title: "Holiday Lights & Space Heaters: A Winter Electrical Safety Guide for Surrey Homes", summary: "Holiday lights, space heaters and rainy-season outdoor plugs put extra load on your wiring. Here's how to decorate and stay warm safely, and when to call a licensed electrician.", date: "2026-12-01", read: "6 min read" },
   { slug: "when-to-upgrade-your-electrical-panel", title: "5 Warning Signs Your Electrical Panel Needs an Upgrade", summary: "Frequent breaker trips, flickering lights and warm panels are warning signs your electrical panel may need upgrading.", date: "2026-05-24", read: "4 min read" },
   { slug: "what-to-do-when-power-goes-out", title: "What to Do When the Power Goes Out", summary: "A calm, step-by-step guide to staying safe and getting power back when the lights go out.", date: "2026-05-24", read: "4 min read" },
   { slug: "smart-home-wiring-value", title: "Does Smart Home Wiring Add Value?", summary: "How modern wiring, smart switches and EV readiness can boost comfort and resale value.", date: "2026-05-24", read: "4 min read" },
