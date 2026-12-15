@@ -1258,6 +1258,7 @@ const BLOG = [
 
 /* Existing hand-written posts, listed in the blog hub (files not regenerated). */
 const EXISTING_BLOG = [
+  { slug: "portable-generator-safety-winter-outage-surrey", title: "Using a Portable Generator in a Winter Outage: A Safety Guide for Surrey Homes", summary: "Winter storms can knock out power for hours. Here's how to run a portable generator safely: placement, carbon monoxide, cords, transfer switches and permits.", date: "2026-12-15", read: "6 min read" },
   { slug: "pot-lights-planning-guide-surrey", title: "Pot Lights in Surrey: A Planning Guide for Darker Winter Months", summary: "Short, dark winter days are when most people notice poor lighting. Here's how to plan pot lights, from layout and dimmers to insulation and permits.", date: "2026-12-08", read: "5 min read" },
   { slug: "holiday-lights-winter-electrical-safety-surrey", title: "Holiday Lights & Space Heaters: A Winter Electrical Safety Guide for Surrey Homes", summary: "Holiday lights, space heaters and rainy-season outdoor plugs put extra load on your wiring. Here's how to decorate and stay warm safely, and when to call a licensed electrician.", date: "2026-12-01", read: "6 min read" },
   { slug: "when-to-upgrade-your-electrical-panel", title: "5 Warning Signs Your Electrical Panel Needs an Upgrade", summary: "Frequent breaker trips, flickering lights and warm panels are warning signs your electrical panel may need upgrading.", date: "2026-05-24", read: "4 min read" },
