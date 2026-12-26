@@ -35,6 +35,63 @@ const hasCombo = (svcSlug) => COMBO_SERVICE_SLUGS.includes(svcSlug);
 const comboServices = SERVICES.filter((s) => hasCombo(s.slug));
 const neighboursOf = (citySlug) => NEIGHBOURHOODS.filter((n) => n.parent === citySlug);
 
+// Hand-built Surrey service landing pages (root-level). Linked from the services hub,
+// the Surrey city page and each matching /services/* page; listed in the sitemap.
+const SURREY_SERVICE_LANDINGS = [
+  { href: "/ev-charger-installation-surrey.html", service: "ev-charger-installation", label: "EV Charger Installation in Surrey", blurb: "Level 2 home and workplace chargers, panel assessment, permits and inspection." },
+  { href: "/panel-upgrade-surrey.html", service: "electrical-panel-upgrades", label: "Panel Upgrades in Surrey", blurb: "Fuse box replacements and 100A to 200A service upgrades, permitted and inspected." },
+  { href: "/commercial-electrical-surrey.html", service: "commercial-electrical", label: "Commercial Electrical in Surrey", blurb: "Tenant improvements, retail fit-outs, warehouse power and maintenance." },
+  { href: "/generator-installation-surrey.html", service: "generator-installation", label: "Generator Installation in Surrey", blurb: "Standby and backup power with transfer switches, sized and connected safely." },
+  { href: "/residential-rewiring-surrey.html", service: "home-rewiring", label: "Residential Rewiring in Surrey", blurb: "Rewiring older homes, renovations and new circuits, done to the BC Electrical Code." },
+];
+const surreyLandingCards = () =>
+  SURREY_SERVICE_LANDINGS.map(
+    (p) => `<a href="${p.href}" class="card p-6 group block">
+          <h3 class="font-semibold text-lg mb-1.5 text-[var(--px-navy)] group-hover:text-[var(--px-blue)] transition">${esc(p.label)}</h3>
+          <p class="text-sm text-[var(--px-gray)]">${esc(p.blurb)}</p>
+          <span class="inline-block mt-3 text-sm font-medium text-[var(--px-blue)]">Learn more &rarr;</span>
+        </a>`
+  ).join("\n        ");
+function surreyServicesHubBlock() {
+  return `  <!-- Surrey service landing pages -->
+  <section class="section bg-[var(--px-offwhite)] border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-[-1px] text-[var(--px-navy)] mb-2">Surrey Electrical Services</h2>
+      <p class="text-[var(--px-gray)] mb-6 max-w-2xl">Detailed pages for the electrical work Surrey homeowners and businesses ask us about most.</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        ${surreyLandingCards()}
+      </div>
+    </div>
+  </section>
+
+`;
+}
+function surreyLocationBlock() {
+  return `  <!-- Surrey service landing pages -->
+  <section class="section max-w-7xl mx-auto px-4 sm:px-6">
+    <h2 class="text-2xl md:text-3xl font-bold tracking-[-1px] text-[var(--px-navy)] mb-2">Surrey Service Pages</h2>
+    <p class="text-[var(--px-gray)] mb-6 max-w-2xl">More detail on the electrical services we provide across Surrey.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        ${surreyLandingCards()}
+    </div>
+  </section>
+
+`;
+}
+function surreyServiceLinkBlock(slug) {
+  const p = SURREY_SERVICE_LANDINGS.find((x) => x.service === slug);
+  if (!p) return "";
+  return `  <!-- Surrey landing page link -->
+  <section class="section max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <div class="card p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <p class="text-[var(--px-text-light)]">Looking for this service in Surrey? See our dedicated Surrey page.</p>
+      <a href="${p.href}" class="text-[var(--px-blue)] font-semibold hover:underline whitespace-nowrap">${esc(p.label)} &rarr;</a>
+    </div>
+  </section>
+
+`;
+}
+
 const residential = SERVICES.filter((s) => s.category === "residential");
 const commercial = SERVICES.filter((s) => s.category === "commercial");
 
@@ -466,6 +523,7 @@ ${pricingBlock}
 ${cityHoodBlock}
 
   ${faqBlock(pageFaqs)}
+${surreyServiceLinkBlock(s.slug)}
 ${citiesBlock}
 
   <section class="section bg-[var(--px-offwhite)] border-y border-slate-100">
@@ -589,6 +647,7 @@ ${breadcrumbBar(crumbs)}
 
   ${faqBlock(l.faqs)}
 
+${l.slug === "surrey" ? surreyLocationBlock() : ""}
   <section class="section bg-[var(--px-offwhite)] border-y border-slate-100">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <h2 class="text-2xl md:text-3xl font-bold tracking-[-1px] text-[var(--px-navy)] mb-6 text-center">Nearby Areas We Serve</h2>
@@ -668,6 +727,7 @@ ${breadcrumbBar(crumbs)}
     </div>
   </section>
 
+${surreyServicesHubBlock()}
 ${ctaBand()}
 ${footer()}
 ${floatingButtons()}
@@ -1238,6 +1298,9 @@ function buildSitemap() {
   add("/blog.html", "0.7", "weekly");
   add("/contact.html", "0.8", "monthly");
   SERVICES.forEach((s) => add(svcUrl(s.slug), "0.8", "monthly"));
+  // Hand-built Surrey service landing pages (canonical URLs are extensionless, but the
+  // sitemap lists .html URLs like every other entry; both forms return 200).
+  SURREY_SERVICE_LANDINGS.forEach((p) => add(p.href, "0.8", "monthly"));
   LOCATIONS.forEach((l) => add(locUrl(l.slug), "0.8", "monthly"));
   // Hand-built city pages Lovepreet asked to keep live (not in LOCATIONS / areaServed).
   ["/electrician-chilliwack.html", "/electrician-mission.html"].forEach((loc) => add(loc, "0.7", "monthly"));
